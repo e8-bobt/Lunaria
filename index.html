@@ -53,6 +53,7 @@
       --safe-l: env(safe-area-inset-left, 0px);
       --tabbar-h: 58px;
 
+      --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%233D5919' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
       --font-display: 'Hammersmith One', 'Be Vietnam Pro', system-ui, sans-serif;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
@@ -69,6 +70,7 @@
       --orange-soft: rgba(255, 117, 31, 0.22);
       --sel-bg: var(--cream);
       --sel-fg: var(--green);
+      --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23F8F9F0' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
     }
 
     body.theme-glass { --card-bg: rgba(248, 249, 240, var(--glass-alpha)); }
@@ -122,7 +124,7 @@
 
     .header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
 
-    .logo-mark { width: 120px; height: auto; flex-shrink: 0; display: block; }
+    .logo-mark { width: 84px; height: 84px; flex-shrink: 0; display: block; margin: -6px 0 -6px -4px; }
 
     .title-block { text-align: right; min-width: 0; }
     .site-title {
@@ -195,14 +197,15 @@
     .nav-icon-btn {
       flex: 0 0 44px; width: 44px; height: 44px;
       border: 2px solid var(--line); background: transparent; color: var(--text-main);
-      font-size: 0.9rem; line-height: 1;
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0;
     }
     @media (hover: hover) { .nav-icon-btn:hover { background: var(--line); color: var(--card-bg); } }
     .nav-icon-btn:active { background: var(--line); color: var(--card-bg); }
 
     select.brand-select {
-      height: 44px; min-width: 0; padding: 0 8px;
+      appearance: none; -webkit-appearance: none; -moz-appearance: none;
+      background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 14px 8px;
+      height: 44px; min-width: 0; padding: 0 34px 0 12px; line-height: 1.2; text-overflow: ellipsis;
       border: 2px solid var(--line); background-color: var(--card-bg); color: var(--text-main);
       font-size: 1rem; font-weight: 700; cursor: pointer;
     }
@@ -214,7 +217,7 @@
     .quick-jumps { display: flex; gap: 8px; align-items: center; }
     .btn-tiet { min-width: 176px; justify-content: space-between; }
     .btn-tiet[aria-expanded="true"] { background: var(--sel-bg); color: var(--sel-fg); border-color: var(--sel-bg); }
-    .caret { font-size: 0.8rem; }
+    .caret { flex-shrink: 0; display: block; }
     .count-badge {
       min-width: 24px; height: 24px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
       background: var(--orange); color: var(--cream); font-family: var(--font-display); font-size: 0.78rem;
@@ -497,7 +500,7 @@
        ===================================================================== */
     @media (min-width: 601px) {
       .site-title { font-size: 2rem; }
-      .logo-mark { width: 150px; }
+      .logo-mark { width: 108px; height: 108px; }
     }
     @media (max-width: 600px) {
       .holiday-tag { display: none; }
@@ -564,10 +567,12 @@
       .pill { width: 100%; }
     }
     @media (max-width: 420px) {
+      select.brand-select { padding: 0 26px 0 9px; background-position: right 8px center; background-size: 12px 7px; font-size: 0.95rem; }
+      #select-month { flex: 1.7 1 0; }
       .site-header { padding-left: calc(var(--safe-l) + 12px); padding-right: calc(var(--safe-r) + 12px); }
       .container { padding-left: calc(var(--safe-l) + 8px); padding-right: calc(var(--safe-r) + 8px); padding-top: 10px; }
       .panel { padding: 10px; }
-      .logo-mark { width: 100px; }
+      .logo-mark { width: 72px; height: 72px; }
       .site-title { font-size: 1.3rem; }
       .site-sub { font-size: 0.78rem; }
       .weekdays, .days-grid { gap: 3px; }
@@ -591,6 +596,8 @@
       }
     }
     @media (max-width: 340px) {
+      .nav-icon-btn { flex-basis: 38px; width: 38px; }
+      select.brand-select { font-size: 0.9rem; padding-right: 24px; }
       .day-cell { min-height: 52px; }
       .solar-num { font-size: 0.92rem; }
       .tab-btn { font-size: 0.6rem; }
@@ -609,8 +616,8 @@
   <header class="site-header">
     <div class="header-inner">
       <div class="header-row">
-        <!-- Logo chữ thường eleventh8 (sản phẩm số) — tệp gốc của thương hiệu -->
-        <img class="logo-mark" src="./icons/logo-eleventh8-cream.png" width="720" height="360" alt="eleventh8" />
+        <!-- Logo thương hiệu (tệp gốc, nền trong suốt) -->
+        <img class="logo-mark" src="./icons/logo-lunaria.png" width="480" height="480" alt="Lunaria · eleventh8" />
 
         <div class="title-block">
           <h1 class="site-title hs">Lunaria</h1>
@@ -644,17 +651,17 @@
       <section class="panel" aria-label="Lịch tháng">
         <div class="cal-controls">
           <div class="month-selectors">
-            <button type="button" class="nav-icon-btn" id="prev-month" aria-label="Tháng trước">◀</button>
+            <button type="button" class="nav-icon-btn" id="prev-month" aria-label="Tháng trước"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
             <select class="brand-select" id="select-month" aria-label="Chọn tháng"></select>
             <select class="brand-select" id="select-year" aria-label="Chọn năm"></select>
-            <button type="button" class="nav-icon-btn" id="next-month" aria-label="Tháng sau">▶</button>
+            <button type="button" class="nav-icon-btn" id="next-month" aria-label="Tháng sau"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M3 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
           </div>
 
           <div class="quick-jumps">
             <button type="button" class="btn qj-today" data-action="today">Hôm nay</button>
             <button type="button" class="btn btn-tiet" id="btn-tiet" data-action="notes-menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="notes-menu" title="Tiết của ngày đang chọn · bấm để xem nhanh các ghi chú">
               <span id="tiet-label">Tiết</span>
-              <span class="caret" aria-hidden="true">▾</span>
+              <svg class="caret" width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/></svg>
               <span class="count-badge" id="notes-count" hidden>0</span>
             </button>
           </div>
@@ -764,7 +771,7 @@
       <img class="mark-118" alt="" src="data:image/png;base64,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" />
       <span>Ex furore luciditas</span>
     </div>
-    <div class="foot-note"><span class="hs">eleventh8</span> · Lunaria</div>
+    <div class="foot-note">© 2026 <span class="hs">eleventh8</span>™</div>
   </footer>
 
   <!-- TAB BAR (điện thoại) -->

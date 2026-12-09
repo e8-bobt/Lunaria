@@ -9,8 +9,7 @@ const CORE_ASSETS = [
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
   './icons/favicon.svg',
-  './icons/logo-eleventh8-cream.png',
-  './icons/logo-eleventh8-green.png'
+  './icons/logo-lunaria.png'
 ];
 
 self.addEventListener('install', (event) => {
