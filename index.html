@@ -54,7 +54,8 @@
       --tabbar-h: 58px;
 
       --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%233D5919' stroke-width='2.2' stroke-linecap='square'/%3E%3C/svg%3E");
-      --font-display: 'Hammersmith One', 'Be Vietnam Pro', system-ui, sans-serif;
+      /* Hammersmith One CHỈ cho chữ Latin/tiếng Anh (tên thương hiệu, slogan). Mọi chữ tiếng Việt và chữ số dùng Be Vietnam Pro. */
+      --font-latin: 'Hammersmith One', 'Be Vietnam Pro', system-ui, sans-serif;
       --font-body: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
@@ -97,7 +98,8 @@
     button { cursor: pointer; }
     :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
 
-    .hs { font-family: var(--font-display); letter-spacing: 0.02em; }
+    .hs { font-family: var(--font-body); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+    .latin { font-family: var(--font-latin); font-weight: 400; letter-spacing: 0.02em; }
     .vi-caps { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
 
     #bg-image-layer {
@@ -221,7 +223,7 @@
     .caret { flex-shrink: 0; display: block; }
     .count-badge {
       min-width: 24px; height: 24px; padding: 0 6px; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--orange); color: var(--cream); font-family: var(--font-display); font-size: 0.78rem;
+      background: var(--orange); color: var(--cream); font-family: var(--font-body); font-weight: 700; font-size: 0.78rem;
     }
     .count-badge[hidden] { display: none; }
 
@@ -231,7 +233,7 @@
 
     .weekday-cell {
       text-align: center; padding: 6px 0 5px;
-      font-family: var(--font-display); font-size: 0.82rem; letter-spacing: 0.04em;
+      font-family: var(--font-body); font-weight: 700; font-size: 0.82rem; letter-spacing: 0.04em;
       border-bottom: 3px solid var(--line); color: var(--text-main);
     }
     .weekday-cell.sun { color: var(--orange); border-bottom-color: var(--orange); }
@@ -256,7 +258,7 @@
     .day-cell.selected .lunar-num,
     .day-cell.selected .holiday-tag { color: var(--sel-fg) !important; }
 
-    .solar-num { font-family: var(--font-display); font-size: 1.2rem; line-height: 1; }
+    .solar-num { font-family: var(--font-body); font-weight: 700; font-size: 1.2rem; line-height: 1; }
     .day-cell.is-sun .solar-num, .day-cell.is-holiday .solar-num { color: var(--orange); }
 
     .day-mid { flex: 1 1 auto; min-height: 0; padding-top: 3px; }
@@ -304,7 +306,7 @@
 
     .big-date-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-bottom: 12px; }
     .solar-hero-box { border: 2px solid var(--line); padding: 12px 8px; text-align: center; }
-    .solar-hero-num { font-family: var(--font-display); font-size: 3.2rem; line-height: 1; color: var(--orange); }
+    .solar-hero-num { font-family: var(--font-body); font-weight: 600; font-size: 3.2rem; line-height: 1; color: var(--orange); }
     .solar-hero-sub { font-size: 0.78rem; font-weight: 600; margin-top: 6px; color: var(--text-muted); }
 
     /* Ô âm lịch = logo vuông thu nhỏ: nền xanh + trục kem 90% */
@@ -317,7 +319,7 @@
     .lunar-hero-box::after { right: 10%; top: 0; bottom: 0; width: 2px; }
     .lunar-hero-box::before { left: 0; right: 0; bottom: 10%; height: 2px; }
     .lunar-hero-title { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; }
-    .lunar-hero-day { font-family: var(--font-display); font-size: 2.1rem; line-height: 1.1; margin: 4px 0; }
+    .lunar-hero-day { font-family: var(--font-body); font-weight: 700; font-size: 2.1rem; line-height: 1.1; margin: 4px 0; }
     .lunar-hero-month { font-size: 0.8rem; font-weight: 600; }
 
     .canchi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
@@ -362,12 +364,12 @@
     }
     .motto { display: flex; align-items: center; justify-content: center; gap: 12px; }
     .motto span {
-      font-family: var(--font-display); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-family: var(--font-latin); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
       white-space: nowrap;
     }
     .mark-118 { width: 24px; height: auto; flex-shrink: 0; }
     .foot-note { margin-top: 10px; font-size: 0.72rem; letter-spacing: 0.06em; opacity: 0.85; }
-    .foot-note .hs { letter-spacing: 0.04em; }
+    .foot-note .latin { letter-spacing: 0.04em; }
 
     /* ===== TAB BAR (chỉ trên điện thoại) ===== */
     .tabbar { display: none; }
@@ -609,6 +611,60 @@
       .tab-btn { font-size: 0.6rem; }
       #select-month { flex-basis: 0; }
     }
+    /* =====================================================================
+       ĐIỆN THOẠI (≤600px): khung lịch vừa khít màn hình — không cần cuộn để thấy hàng cuối.
+       Chiều cao khung = 100dvh − header − thanh tab; các hàng ngày tự co giãn theo (1fr).
+       ===================================================================== */
+    .legend-wrap { display: none; }
+    @media (max-width: 600px) {
+      .site-header { padding-top: calc(var(--safe-t) + 22px); padding-bottom: 10px; }
+      .header-row { gap: 10px; }
+      .logo-mark { width: 56px; height: 56px; }
+      .title-divider { height: 40px; }
+      .site-title { font-size: 1.35rem; }
+      .site-sub { font-size: 0.6rem; letter-spacing: 0.08em; margin-top: 4px; }
+      .header-meta { margin-top: 10px; }
+      .header-pills { gap: 6px; }
+      .pill { min-height: 34px; padding: 4px 10px; }
+      .pill-main { font-size: 0.74rem; line-height: 1.3; }
+      .pill-sub { font-size: 0.64rem; line-height: 1.25; }
+
+      .container {
+        flex: none; padding-top: 8px; padding-bottom: 8px;
+        height: calc(100vh - var(--hdr-h, 0px) - var(--tabbar-h) - var(--safe-b));
+        height: calc(100dvh - var(--hdr-h, 0px) - var(--tabbar-h) - var(--safe-b));
+      }
+      .main-grid { height: 100%; }
+      .cal-panel { height: 100%; display: flex; flex-direction: column; padding: 8px; }
+      .cal-controls { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding-bottom: 8px; margin-bottom: 6px; }
+      .month-selectors { grid-column: 1 / -1; }
+      .lunar-month-span { grid-column: 1; grid-row: 2; order: 0; font-size: 0.72rem; line-height: 1.3; }
+      .quick-jumps { grid-column: 2; grid-row: 2; order: 0; }
+      .btn-tiet { width: auto; min-width: 0; min-height: 36px; padding: 0 10px; font-size: 0.78rem; gap: 6px; }
+      .count-badge { min-width: 20px; height: 20px; font-size: 0.7rem; }
+      .weekdays { margin-bottom: 3px; }
+      .weekday-cell { padding: 3px 0; }
+      .days-grid { flex: 1 1 auto; min-height: calc(6 * 32px + 15px); grid-auto-rows: minmax(0, 1fr); }
+      .day-cell { min-height: 0; height: 100%; }
+      .cal-panel .legend-bar { display: none; }
+      .legend-wrap { display: block; padding: 0 calc(var(--safe-r) + 10px) 14px calc(var(--safe-l) + 10px); }
+      .legend-wrap .legend-bar { margin-top: 4px; }
+    }
+    /* Màn hình rất thấp (iPhone SE đời đầu, cửa sổ nhỏ): gọn header hơn nữa để khung lịch vẫn vừa */
+    @media (max-width: 600px) and (max-height: 640px) {
+      .site-header { padding-top: calc(var(--safe-t) + 14px); padding-bottom: 8px; }
+      .logo-mark { width: 46px; height: 46px; }
+      .title-divider { height: 34px; }
+      .site-title { font-size: 1.2rem; }
+      .site-sub { display: none; }
+      .header-meta { margin-top: 8px; }
+      .pill-sub { display: none; }
+      .pill { min-height: 30px; padding: 3px 8px; }
+      .pill-main { font-size: 0.7rem; }
+      .cal-controls { padding-bottom: 6px; margin-bottom: 4px; }
+      .nav-icon-btn, select.brand-select { height: 40px; }
+      .nav-icon-btn { flex-basis: 40px; width: 40px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; }
     }
@@ -627,7 +683,7 @@
         <span class="title-divider" aria-hidden="true"></span>
 
         <div class="title-block">
-          <h1 class="site-title hs">Lunaria</h1>
+          <h1 class="site-title latin">Lunaria</h1>
           <div class="site-sub" id="header-sub">Lịch vạn niên · 2027 • Đinh Mùi</div>
         </div>
       </div>
@@ -655,7 +711,7 @@
   <div class="container">
     <main class="main-grid">
       <!-- LỊCH -->
-      <section class="panel" aria-label="Lịch tháng">
+      <section class="panel cal-panel" aria-label="Lịch tháng">
         <div class="cal-controls">
           <div class="month-selectors">
             <button type="button" class="nav-icon-btn" id="prev-month" aria-label="Tháng trước"><svg width="12" height="16" viewBox="0 0 12 16" aria-hidden="true"><path d="M9 2L3 8l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
@@ -771,6 +827,15 @@
     </main>
   </div>
 
+  <!-- CHÚ GIẢI (điện thoại: nằm ngoài khung lịch để khung vừa khít màn hình) -->
+  <div class="legend-wrap"><div class="legend-bar legend-mobile">
+          <span class="legend-item"><span class="dot-hd"></span> Ngày Hoàng Đạo</span>
+          <span class="legend-item"><span class="lg-hol"></span> Nghỉ lễ / sự kiện</span>
+          <span class="legend-item"><span class="dot-note"></span> Có ghi chú</span>
+          <span class="legend-item"><span class="dot-ev"></span> Sự kiện của bạn</span>
+          <span class="legend-item"><span class="hs" style="color:var(--orange);">1 · 15</span> Mùng 1 / Rằm (gạch chân cam)</span>
+        </div></div>
+
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="motto" aria-label="Ex insania sanitas, ex furore luciditas">
@@ -778,7 +843,7 @@
       <img class="mark-118" alt="" src="data:image/png;base64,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" />
       <span>Ex furore luciditas</span>
     </div>
-    <div class="foot-note">© 2026 <span class="hs">eleventh8</span>™</div>
+    <div class="foot-note">© 2026 <span class="latin">eleventh8</span>™</div>
   </footer>
 
   <!-- TAB BAR (điện thoại) -->
@@ -2257,6 +2322,17 @@
     // App cài trên điện thoại có thể nằm nền nhiều ngày: kiểm tra lại ngày + nhắc nhở khi quay lại
     document.addEventListener("visibilitychange", tick);
     setInterval(tick, 30000);
+
+    // Chiều cao header → biến CSS, để khung lịch trên điện thoại vừa khít phần màn hình còn lại
+    (function trackHeaderHeight() {
+      const hd = document.querySelector(".site-header");
+      const set = () => document.documentElement.style.setProperty("--hdr-h", hd.offsetHeight + "px");
+      set();
+      if (window.ResizeObserver) new ResizeObserver(set).observe(hd, { box: "border-box" });
+      window.addEventListener("resize", set);
+      window.addEventListener("orientationchange", set);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+    })();
 
     applyAppearance();
     renderCalendar();
